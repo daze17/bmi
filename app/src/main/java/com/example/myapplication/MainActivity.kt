@@ -58,6 +58,7 @@ import com.example.myapplication.ui.theme.ResultGreen
 import com.example.myapplication.ui.theme.ResultRed
 import com.example.myapplication.ui.theme.TitleBar
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.example.myapplication.ui.theme.ResultYellow
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -225,7 +226,7 @@ private fun ResultScreen(
     val resultColor = when (result.label) {
         "Normal" -> ResultGreen
         "Obese" -> ResultRed
-        else -> MutedText
+        else -> ResultYellow
     }
 
     Column(
@@ -268,7 +269,15 @@ private fun ResultScreen(
                     color = Color.White,
                     style = MaterialTheme.typography.displayLarge
                 )
-                Spacer(modifier = Modifier.height(44.dp))
+                Spacer(modifier = Modifier.height(20.dp))
+                Text(
+                    text = result.differenceFromNormalRange,
+                    modifier = Modifier.testTag("normal_range_difference"),
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(24.dp))
                 Text(
                     text = result.interpretation,
                     color = MutedText,
